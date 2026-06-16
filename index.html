@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Football Draft Battle</title>
+<title>Football Draft Battle - Online Arena</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
@@ -33,7 +33,7 @@ body{background:var(--color-bg);color:var(--color-text);font-family:var(--font-s
 .screen.active{display:flex}
 h1{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.5px}
 h2{font-size:20px;font-weight:700;color:#fff}
-h3{font-size:15px;font-weight:600;color:var(--color-text)}
+h3{font-size:15px;font-weight:600;colorvar(--color-text)}
 .muted{color:var(--color-muted);font-size:13px}
 .card{background:rgba(17,26,22,0.8);border:1px solid var(--color-border);border-radius:20px;padding:1.25rem;box-shadow:0 4px 20px rgba(0,0,0,0.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -47,17 +47,14 @@ input[type="text"]:focus{outline:none;border-color:var(--color-green)}
 .btn-secondary{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);color:#fff}
 .btn-secondary:hover:not(:disabled){background:rgba(255,255,255,0.1)}
 
-/* Header Nav */
 .top-nav { position:absolute; top:1rem; left:1rem; right:1rem; display:flex; justify-content:space-between; align-items:center; z-index:10; }
 
-/* turn banner */
 .turn-banner{text-align:center;padding:14px;border-radius:var(--radius-md);font-size:14px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border:1px solid rgba(255,255,255,.05)}
 .turn-p1{background:rgba(37,99,235,.2);color:#93c5fd;border-color:rgba(37,99,235,.3)}
 .turn-p2{background:rgba(217,119,6,.2);color:#fcd34d;border-color:rgba(217,119,6,.3)}
 .p1-header{background:rgba(37,99,235,.1);color:#60a5fa;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 .p2-header{background:rgba(217,119,6,.1);color:#fbbf24;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 
-/* slots */
 .pos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
   background:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(#113d1e,#092412);
   background-size:40px 40px,40px 40px,100% 100%;border-radius:16px;padding:10px;border:1px solid rgba(0,255,102,.15)}
@@ -67,13 +64,11 @@ input[type="text"]:focus{outline:none;border-color:var(--color-green)}
 .pos-slot .rating{font-size:16px;font-weight:800;color:#22a852;text-shadow:0 0 10px rgba(34,168,82,.3)}
 .pos-slot .pname{font-size:9px;font-weight:600;color:#fff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
-/* mini pitch for setup */
 .mini-pitch{background:linear-gradient(180deg,#0a2e14,#0d3a1a);border-radius:8px;border:1px solid rgba(0,255,102,.15);padding:10px;height:120px;display:flex;flex-direction:column;justify-content:space-between;margin-top:10px}
 .mini-pitch-row{display:flex;justify-content:center;gap:8px}
 .mini-dot{width:12px;height:12px;border-radius:50%;background:var(--color-muted);box-shadow:0 2px 4px rgba(0,0,0,0.4)}
 .mini-dot.gk{background:var(--color-gk)}.mini-dot.def{background:var(--color-def)}.mini-dot.mid{background:var(--color-mid)}.mini-dot.fwd{background:var(--color-fwd)}
 
-/* toggle switch */
 .toggle-switch{position:relative;width:44px;height:24px}
 .toggle-switch input{opacity:0;width:0;height:0}
 .toggle-switch label{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.1);border-radius:24px;transition:.4s}
@@ -82,30 +77,24 @@ input[type="text"]:focus{outline:none;border-color:var(--color-green)}
 .toggle-switch input:checked + label:before{transform:translateX(20px);background:#000}
 .toggle-switch input:disabled + label{opacity:0.5;cursor:not-allowed}
 
-/* needs */
 .needs-wrap{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;justify-content:center}
 .need-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:#000;color:var(--color-muted);border:1px solid rgba(255,255,255,.05)}
 
-/* pick counter */
 .pick-counter{text-align:center;font-size:12px;color:var(--color-muted);margin-top:4px}
 .pick-counter span{color:#22a852;font-weight:700}
 
-/* progress bar */
 .progress-wrap{height:4px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-bottom:4px}
 .progress-bar{height:100%;background:linear-gradient(90deg,#00ff66,#00b84d);border-radius:99px;transition:width .4s ease}
 
-/* wheel */
 .wheel-wrap{text-align:center;padding:2rem 1.25rem;background:linear-gradient(180deg,var(--color-card) 0%,rgba(17,26,22,.5) 100%);border-radius:var(--radius-lg);border:1px solid var(--color-border);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .crest-area{width:100px;height:100px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 16px rgba(0,0,0,.5));transition:transform .1s}
 .crest-area.spinning{animation:crested .08s linear infinite}
 @keyframes crested{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
 
-/* respin */
 .respin-btn{font-size:12px;background:transparent;border:1px solid rgba(255,255,255,.12);color:var(--color-muted);padding:5px 12px;border-radius:99px;cursor:pointer;transition:all .2s;margin-left:8px}
 .respin-btn:hover:not(:disabled){border-color:rgba(255,255,255,.25);color:#fff}
 .respin-btn:disabled{opacity:.3;cursor:not-allowed}
 
-/* player rows */
 .squad-section{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto;padding-right:4px}
 .pos-group{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
 .pos-group-label{font-size:10px;font-weight:800;color:#fff;letter-spacing:1px;text-transform:uppercase;opacity:.4;padding:4px 2px 2px;border-bottom:1px solid rgba(255,255,255,.05)}
@@ -120,7 +109,6 @@ input[type="text"]:focus{outline:none;border-color:var(--color-green)}
 .str-bar{height:3px;background:rgba(255,255,255,.08);border-radius:99px;margin-top:4px;overflow:hidden}
 .str-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#22a852,#00ff66)}
 
-/* formation pitch & chemistry */
 .pitch-view{background:linear-gradient(180deg,#0a2e14,#0d3a1a,#0a2e14);border-radius:16px;padding:16px 10px;border:1px solid rgba(0,255,102,.15);position:relative;overflow:hidden}
 .pitch-lines{position:absolute;inset:0;pointer-events:none}
 .pitch-row{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
@@ -131,7 +119,6 @@ input[type="text"]:focus{outline:none;border-color:var(--color-green)}
 .chem-tag{font-size:10px;color:#fbbf24;font-weight:800;margin-top:-3px;margin-bottom:2px;text-shadow:0 0 5px rgba(251,191,36,0.5);}
 .pitch-player .p-name{font-size:9px;color:#ddd;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62px}
 
-/* match */
 .match-score{font-size:64px;font-weight:800;text-align:center;letter-spacing:6px;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 20px rgba(255,255,255,.1)}
 .event-log{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}
 .event{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:6px;font-size:13px;background:rgba(0,0,0,.2);border-left:3px solid rgba(255,255,255,.1);color:#d1d5db}
@@ -146,15 +133,12 @@ input[type="text"]:focus{outline:none;border-color:var(--color-green)}
 .stat-bar{height:100%;background:#2563eb;border-radius:99px;transition:width .4s ease}
 .stat-bar-r{height:100%;background:#d97706;border-radius:99px;position:absolute;right:0;top:0;transition:width .4s ease}
 
-/* halftime card */
 .halftime-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;margin-top:8px}
 
-/* MOTM */
 .motm-badge{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,rgba(251,191,36,.1),rgba(217,119,6,.05));border:1px solid rgba(251,191,36,.25);border-radius:12px}
 .motm-badge .motm-icon{font-size:28px}
 .motm-badge .motm-r{font-size:22px;font-weight:800;color:#fbbf24}
 
-/* result */
 .winner-badge{padding:2.5rem 1.5rem;text-align:center;border-radius:var(--radius-lg);border:1px solid #d97706;background:radial-gradient(circle at center,#261b0c 0%,#171007 100%);box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .winner-badge h2{font-size:24px;color:#fbbf24;margin-bottom:4px;text-shadow:0 0 15px rgba(251,191,36,.3)}
 .trophy{font-size:64px;display:block;margin-bottom:.25rem;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5));animation:bounce 2s infinite}
@@ -164,24 +148,19 @@ input[type="text"]:focus{outline:none;border-color:var(--color-green)}
 .copied-msg{font-size:12px;color:#22a852;margin-top:6px;opacity:0;transition:opacity .3s}
 .copied-msg.show{opacity:1}
 
-/* scorers summary */
 .scorers-list{display:flex;flex-direction:column;gap:4px}
 .scorer-row{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}
 .scorer-row:last-child{border:none}
 
-/* audio */
 .audio-toggle{position:fixed;top:20px;right:20px;z-index:999;width:44px;height:44px;border-radius:50%;background:rgba(17,26,22,.6);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .audio-toggle:hover{transform:scale(1.05);border-color:var(--color-green);box-shadow:0 0 12px rgba(0,255,102,.3)}
 
-/* pill */
 .pill-blue{display:inline-flex;align-items:center;justify-content:center;font-size:11px;width:18px;height:18px;border-radius:50%;font-weight:700;background:#2563eb;color:#fff;flex-shrink:0}
 
-/* tab view toggle */
 .tab-btns{display:flex;gap:6px;margin-bottom:10px}
 .tab-btn{flex:1;padding:7px;font-size:12px;font-weight:600;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:transparent;color:var(--color-muted);cursor:pointer;transition:all .2s;font-family:var(--font-sans)}
 .tab-btn.active{background:rgba(0,255,102,.1);border-color:rgba(0,255,102,.3);color:#22a852}
 
-/* glow effect */
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(0,255,102,.35);transform:translateY(0)}50%{box-shadow:0 0 35px rgba(0,255,102,.65);transform:translateY(-2px)}}
 .glow-btn{animation:pulseGlow 2.5s infinite ease-in-out}
 ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:99px}::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
@@ -204,52 +183,53 @@ input[type="text"]:focus{outline:none;border-color:var(--color-green)}
     <div style="width:80px;height:80px;margin-bottom:1.5rem;background:rgba(0,255,102,.1);border:2px solid #00ff66;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(0,255,102,.2)">
       <span style="font-size:38px">⚽</span>
     </div>
-    <div style="font-size:13px;color:#00ff66;font-weight:800;letter-spacing:4px;margin-bottom:12px">38-0: DRAFT BATTLE</div>
+    <div style="font-size:13px;color:#00ff66;font-weight:800;letter-spacing:4px;margin-bottom:12px">38-0: MULTIPLAYER ARENA</div>
     <h1 style="font-size:36px;line-height:1.1;margin-bottom:1rem;text-shadow:0 4px 12px rgba(0,0,0,.6)">ALL-TIME ENGLISH<br><span style="color:#00ff66">TOP-FLIGHT XI</span></h1>
-    <p class="muted" style="max-width:300px;margin:0 auto 2.5rem;line-height:1.6">Select formation, tune difficulty, draft legends, and build your XI with chemistry.</p>
-    <button class="btn btn-primary glow-btn" style="width:100%;max-width:280px;padding:16px;font-size:15px" onclick="showScreen('setup')">⚡ Enter Arena</button>
+    <p class="muted" style="max-width:300px;margin:0 auto 2.5rem;line-height:1.6">Match up globally, choose your tactics, draft historical legends, and crush the competition.</p>
+    <button class="btn btn-primary glow-btn" style="width:100%;max-width:280px;padding:16px;font-size:15px" onclick="showScreen('setup')">⚡ Find Opponent</button>
   </div>
 </div>
 
 <div id="setup" class="screen">
   <div style="text-align:center;padding:1rem 0 0">
-    <h1>Rules & Config</h1>
-    <p class="muted" style="margin-top:6px">Configure your draft settings</p>
+    <h1>Online Multiplayer</h1>
+    <p class="muted" style="margin-top:6px">Configure profile and link up</p>
   </div>
 
-  <div class="card" style="padding: 12px; display:flex; flex-direction:column; gap:8px;">
-    <div class="tab-btns">
-      <button class="tab-btn active" id="mode-btn-local" onclick="togglePlayMode('local')">📱 Local Pass & Play</button>
-      <button class="tab-btn" id="mode-btn-online" onclick="togglePlayMode('online')">🌐 Online 1v1 Battle</button>
-    </div>
+  <div class="card" style="padding: 16px;">
+    <div id="online-setup-fields" style="display:flex; flex-direction:column; gap:14px;">
+      <div>
+        <div class="p1-header" style="margin-bottom:6px; background:rgba(0,255,102,0.1); color:#00ff66;">Your Manager Identity</div>
+        <input id="online-username" type="text" placeholder="Enter username..." value="Striker">
+      </div>
+      
+      <button class="btn btn-primary glow-btn" style="padding:14px;" onclick="findRandomMatch()">🌍 Find Random PvP Match</button>
+      
+      <div style="text-align:center; position:relative; margin: 4px 0;">
+        <span class="muted" style="background:#111a16; padding:0 10px; position:relative; z-index:2; font-size:11px; letter-spacing:1px; font-weight:700;">OR PLAY PRIVATE</span>
+        <div style="position:absolute; top:50%; left:0; right:0; height:1px; background:rgba(255,255,255,0.08); z-index:1;"></div>
+      </div>
 
-    <div id="local-setup-fields" class="grid2">
-      <div><div class="p1-header" style="margin-bottom:10px">Manager 1</div><input id="p1name" type="text" placeholder="Name..." value="Alex"></div>
-      <div><div class="p2-header" style="margin-bottom:10px">Manager 2</div><input id="p2name" type="text" placeholder="Name..." value="Jordan"></div>
-    </div>
-
-    <div id="online-setup-fields" style="display:none; flex-direction:column; gap:12px;">
-      <div><div class="p1-header" style="margin-bottom:6px; background:rgba(0,255,102,0.1); color:#00ff66;">Your Username</div><input id="online-username" type="text" placeholder="Enter username..." value="Striker"></div>
       <div class="grid2">
-        <button class="btn btn-secondary" onclick="initHostRoom()">Host Game</button>
+        <button class="btn btn-secondary" onclick="initHostRoom()">Host Room</button>
         <div style="display:flex; flex-direction:column; gap:4px;">
-          <input id="join-room-code" type="text" placeholder="Enter Code...">
-          <button class="btn btn-secondary" style="padding: 8px;" onclick="initJoinRoom()">Join Room</button>
+          <input id="join-room-code" type="text" placeholder="Code...">
+          <button class="btn btn-secondary" style="padding: 8px;" onclick="initJoinRoom()">Join Code</button>
         </div>
       </div>
-      <div id="online-lobby-status" class="muted" style="text-align:center; padding:4px 0; font-weight:600;"></div>
+      <div id="online-lobby-status" class="muted" style="text-align:center; padding:4px 0; font-weight:600; line-height:1.4;"></div>
     </div>
   </div>
 
   <div class="card" style="padding: 12px;">
-    <h3 style="margin-bottom:8px">Formation</h3>
+    <h3 style="margin-bottom:8px">Tactical Formation (Host Only)</h3>
     <div class="tab-btns" style="flex-wrap:wrap" id="formation-btns"></div>
     <p id="form-desc" class="muted" style="font-size:12px;margin-bottom:8px"></p>
     <div class="mini-pitch" id="mini-pitch-preview"></div>
   </div>
 
   <div class="card" style="padding: 12px;">
-    <h3 style="margin-bottom:8px">Difficulty</h3>
+    <h3 style="margin-bottom:8px">Draft Difficulty (Host Only)</h3>
     <div class="tab-btns" id="diff-btns">
       <button class="tab-btn" onclick="selectDifficulty('easy')" id="btn-diff-easy">Easy</button>
       <button class="tab-btn active" onclick="selectDifficulty('normal')" id="btn-diff-normal">Normal</button>
@@ -259,7 +239,7 @@ input[type="text"]:focus{outline:none;border-color:var(--color-green)}
 
     <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.05); padding-top:12px;">
       <div>
-        <h3 style="margin:0">Show Ratings</h3>
+        <h3 style="margin:0">Show Player Ratings</h3>
         <p id="ratings-desc" class="muted" style="font-size:11px; margin-top:2px">On - Player overalls visible</p>
       </div>
       <div class="toggle-switch">
@@ -268,8 +248,6 @@ input[type="text"]:focus{outline:none;border-color:var(--color-green)}
       </div>
     </div>
   </div>
-
-  <button id="start-local-btn" class="btn btn-primary" style="width:100%;padding:14px" onclick="startGame()">⚽ Start Draft</button>
 </div>
 
 <div id="draft" class="screen">
@@ -377,7 +355,6 @@ input[type="text"]:focus{outline:none;border-color:var(--color-green)}
 <script>
 function handleCredentialResponse(response) { console.log("Encoded JWT ID token: " + response.credential); }
 
-// ─── NEW CONFIG: FORMATIONS & DIFFICULTIES ───────────────────────────────────
 const FORMATIONS = {
   '4-3-3': { name: '4-3-3', desc: 'Attacking with width. Three forwards create constant threat.', n: ['GK','DEF','DEF','DEF','DEF','MID','MID','MID','FWD','FWD','FWD'] },
   '4-4-2': { name: '4-4-2', desc: 'Classic balance. Two banks of four with a strike partnership.', n: ['GK','DEF','DEF','DEF','DEF','MID','MID','MID','MID','FWD','FWD'] },
@@ -392,7 +369,6 @@ const DIFFICULTIES = {
   'hard': { name: 'Hard', rerolls: 0, blind: true, desc: 'No rerolls · ratings hidden' }
 };
 
-// ─── CREST GENERATOR ─────────────────────────────────────────────────────────
 function makeCrest(c){
   const bg=c.bg,fg=c.fg,ac=c.ac||c.fg,ab=c.abbr;
   if(c.shape==='shield')return`<svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg"><path d="M44 5 L78 20 L78 50 Q78 70 44 83 Q10 70 10 50 L10 20 Z" fill="${bg}" stroke="${ac}" stroke-width="2.5"/><text x="44" y="53" text-anchor="middle" font-size="18" font-weight="bold" fill="${fg}" font-family="sans-serif">${ab}</text></svg>`;
@@ -401,7 +377,6 @@ function makeCrest(c){
   return`<svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="76" height="76" rx="10" fill="${bg}" stroke="${ac}" stroke-width="2.5"/><text x="44" y="51" text-anchor="middle" font-size="17" font-weight="bold" fill="${fg}" font-family="sans-serif">${ab}</text></svg>`;
 }
 
-// ─── CLUBS & PLAYERS ─────────────────────────────────────────────────────────
 const CLUBS=[
   {name:"Man City",abbr:"MCY",era:"2023",shape:"shield",bg:"#6CABDD",fg:"#fff",ac:"#1C2C5B",players:[
     {n:"Ederson",pos:"GK",r:89},{n:"K. Walker",pos:"DEF",r:83},{n:"Rúben Dias",pos:"DEF",r:87},{n:"M. Akanji",pos:"DEF",r:83},{n:"J. Gvardiol",pos:"DEF",r:82},{n:"Rodri",pos:"MID",r:91},{n:"Bernardo Silva",pos:"MID",r:88},{n:"K. De Bruyne",pos:"MID",r:92},{n:"Phil Foden",pos:"MID",r:88},{n:"Erling Haaland",pos:"FWD",r:94},{n:"J. Doku",pos:"FWD",r:80},{n:"İ. Gündoğan",pos:"MID",r:85},{n:"R. Mahrez",pos:"FWD",r:84}
@@ -424,15 +399,14 @@ CLUBS.forEach(c => c.players.forEach(p => { p.clubName = c.name; p.clubEra = c.e
 
 let st={
   config: { formation: '4-3-3', difficulty: 'normal', blindMode: false },
-  p1:{name:"Alex",picks:[],needed:[],respins:1},
-  p2:{name:"Jordan",picks:[],needed:[],respins:1},
+  p1:{name:"Host",picks:[],needed:[],respins:1},
+  p2:{name:"Challenger",picks:[],needed:[],respins:1},
   turn:1,selected:null,spinning:false,
   matchGoalScorers:{p1:{},p2:{}},matchAssists:{p1:{},p2:{}},
-  isOnline:false,myRole:"p1",peer:null,conn:null
+  isOnline:true,myRole:"p1",peer:null,conn:null
 };
 let formTab=1;
 
-// ─── SETUP UI LOGIC ──────────────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", initSetupUI);
 
 function initSetupUI() {
@@ -445,6 +419,7 @@ function initSetupUI() {
 }
 
 function selectFormation(f) {
+  if (st.isOnline && st.peer && st.myRole !== 'p1') return; // Only allow Host to set configuration
   st.config.formation = f;
   document.querySelectorAll('[id^="btn-form-"]').forEach(b => b.classList.remove('active'));
   document.getElementById('btn-form-'+f).classList.add('active');
@@ -463,6 +438,7 @@ function renderMiniPitch(needs) {
 }
 
 function selectDifficulty(d) {
+  if (st.isOnline && st.peer && st.myRole !== 'p1') return;
   st.config.difficulty = d;
   document.querySelectorAll('[id^="btn-diff-"]').forEach(b => b.classList.remove('active'));
   document.getElementById('btn-diff-'+d).classList.add('active');
@@ -480,6 +456,7 @@ function selectDifficulty(d) {
 }
 
 function toggleRatings() {
+  if (st.isOnline && st.peer && st.myRole !== 'p1') return;
   const rToggle = document.getElementById('ratings-toggle');
   st.config.blindMode = !rToggle.checked;
   document.getElementById('ratings-desc').textContent = rToggle.checked ? "On - Player overalls visible" : "Off - Blind mode — trust your gut";
@@ -488,29 +465,70 @@ function toggleRatings() {
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');startMusic();}
 function resetGame(){location.reload();}
 
-// ─── ONLINE MULTIPLAYER HANDLING (PEERJS) ───────────────────────────────────
-function togglePlayMode(mode) {
-  const localBtn = document.getElementById('mode-btn-local');
-  const onlineBtn = document.getElementById('mode-btn-online');
-  const localFields = document.getElementById('local-setup-fields');
-  const onlineFields = document.getElementById('online-setup-fields');
-  const startLocalBtn = document.getElementById('start-local-btn');
+// ─── SERVERLESS MULTIPLAYER MATCHMAKING MECHANICS ───────────────────────────
+function findRandomMatch() {
+  const user = document.getElementById('online-username').value.trim() || 'Player';
+  document.getElementById('online-lobby-status').innerHTML = `🔍 Scanning global lobbies for open matches...`;
+  
+  // Choose out of 5 common match slots to look for awaiting opponents
+  const poolSlot = Math.floor(Math.random() * 5) + 1;
+  const publicLobbyId = `FDB_PUBLIC_POOL_${poolSlot}`;
+  
+  st.myRole = "p2";
+  st.p2.name = user;
+  
+  if (st.peer) st.peer.destroy();
+  st.peer = new Peer();
+  
+  let connectedSuccessfully = false;
+  let connectionFallbackTimeout = setTimeout(() => {
+    if (!connectedSuccessfully) {
+      st.peer.destroy();
+      hostRandomPoolLobby(publicLobbyId, user);
+    }
+  }, 2000);
+  
+  st.peer.on('open', () => {
+    const outboundConnection = st.peer.connect(publicLobbyId);
+    st.conn = outboundConnection;
+    
+    outboundConnection.on('open', () => {
+      connectedSuccessfully = true;
+      clearTimeout(connectionFallbackTimeout);
+      setupNetworkChannel();
+    });
+  });
+  
+  st.peer.on('error', (err) => {
+    if (err.type === 'peer-not-found' && !connectedSuccessfully) {
+      connectedSuccessfully = true;
+      clearTimeout(connectionFallbackTimeout);
+      st.peer.destroy();
+      hostRandomPoolLobby(publicLobbyId, user);
+    }
+  });
+}
 
-  if(mode === 'online') {
-    st.isOnline = true;
-    localBtn.classList.remove('active');
-    onlineBtn.classList.add('active');
-    localFields.style.display = 'none';
-    onlineFields.style.display = 'flex';
-    startLocalBtn.style.display = 'none';
-  } else {
-    st.isOnline = false;
-    localBtn.classList.add('active');
-    onlineBtn.classList.remove('active');
-    localFields.style.display = 'grid';
-    onlineFields.style.display = 'none';
-    startLocalBtn.style.display = 'block';
-  }
+function hostRandomPoolLobby(lobbyCode, username) {
+  st.myRole = "p1";
+  st.p1.name = username;
+  document.getElementById('online-lobby-status').innerHTML = `⏳ Empty lobby slot secured. Hosting match environment...`;
+  
+  st.peer = new Peer(lobbyCode);
+  st.peer.on('open', () => {
+    document.getElementById('online-lobby-status').innerHTML = `<span style="color:var(--color-green)">📡 Broadcast Active!</span> Waiting inside room slot for an incoming opponent...`;
+  });
+  
+  st.peer.on('connection', incomingConnect => {
+    st.conn = incomingConnect;
+    setupNetworkChannel();
+  });
+  
+  st.peer.on('error', (err) => {
+    if (err.type === 'unavailable-id') {
+      findRandomMatch(); // Slot filled right as we opened it, recalculate scan
+    }
+  });
 }
 
 function makeRandomRoomCode() {
@@ -526,11 +544,12 @@ function initHostRoom() {
   st.myRole = "p1";
   const code = makeRandomRoomCode();
   
-  document.getElementById('online-lobby-status').innerHTML = `Spawning room code <strong>${code}</strong>...`;
+  document.getElementById('online-lobby-status').innerHTML = `Spawning private code <strong>${code}</strong>...`;
+  if(st.peer) st.peer.destroy();
   st.peer = new Peer(code);
 
   st.peer.on('open', id => {
-    document.getElementById('online-lobby-status').innerHTML = `Room Active! Share Code: <strong style="color:var(--color-green); font-size:16px;">${id}</strong><br>Waiting for opponent connection...`;
+    document.getElementById('online-lobby-status').innerHTML = `Private Room Active! Share Code: <strong style="color:var(--color-green); font-size:16px;">${id}</strong><br>Waiting for opponent connection...`;
   });
 
   st.peer.on('connection', connection => {
@@ -548,6 +567,7 @@ function initJoinRoom() {
   if(!targetCode) { alert("Enter a room code first!"); return; }
   document.getElementById('online-lobby-status').textContent = `Locating room ${targetCode}...`;
   
+  if(st.peer) st.peer.destroy();
   st.peer = new Peer();
   st.peer.on('open', () => {
     st.conn = st.peer.connect(targetCode);
@@ -561,7 +581,6 @@ function setupNetworkChannel() {
     document.getElementById('online-lobby-status').textContent = "Connected! Setting up field...";
     
     if(st.myRole === 'p1') {
-      // Host sends their config to the Joiner
       st.conn.send({ type: 'handshake', name: st.p1.name, config: st.config });
     } else {
       st.conn.send({ type: 'handshake', name: st.p2.name });
@@ -576,7 +595,7 @@ function setupNetworkChannel() {
           st.conn.send({ type: 'handshake_reply', name: st.p1.name });
           setTimeout(() => startOnlineDraftMode(), 1000);
         } else {
-          st.config = data.config; // Sync settings from Host
+          st.config = data.config; 
         }
         break;
       case 'handshake_reply':
@@ -621,24 +640,9 @@ function startOnlineDraftMode() {
 }
 
 function isMyTurn() {
-  if(!st.isOnline) return true;
   if(st.myRole === 'p1' && st.turn === 1) return true;
   if(st.myRole === 'p2' && st.turn === 2) return true;
   return false;
-}
-
-// ─── LOCAL GAME INITIALIZATION ───────────────────────────────────────────────
-function startGame(){
-  if(st.isOnline) return;
-  st.p1.name=document.getElementById('p1name').value||'Alex';
-  st.p2.name=document.getElementById('p2name').value||'Jordan';
-  st.p1.picks=[];st.p2.picks=[];
-  st.p1.needed=[...FORMATIONS[st.config.formation].n];
-  st.p2.needed=[...FORMATIONS[st.config.formation].n];
-  st.p1.respins=DIFFICULTIES[st.config.difficulty].rerolls;
-  st.p2.respins=DIFFICULTIES[st.config.difficulty].rerolls;
-  st.turn=1;st.selected=null;st.spinning=false;
-  renderDraft();showScreen('draft');
 }
 
 function totalPicks(){return st.p1.picks.length+st.p2.picks.length;}
@@ -655,8 +659,7 @@ function renderDraft(){
   const cls=st.turn===1?'turn-p1':'turn-p2';
   document.getElementById('turn-banner').className='turn-banner '+cls;
   
-  let appendMsg = "";
-  if(st.isOnline) appendMsg = isMyTurn() ? " (YOUR TURN)" : " (OPPONENT'S TURN)";
+  let appendMsg = isMyTurn() ? " (YOUR TURN)" : " (OPPONENT'S TURN)";
   document.getElementById('turn-banner').textContent=`${cur.name}'s turn${appendMsg}`;
   
   document.getElementById('p1-header').textContent=st.p1.name+"'s XI";
@@ -667,7 +670,6 @@ function renderDraft(){
   renderNeeds('p1-needs',st.p1.needed);
   renderNeeds('p2-needs',st.p2.needed);
 
-  // Active Team Visual Opacity Scaling
   document.getElementById('team1-container').style.opacity = st.turn===1 ? '1' : '0.4';
   document.getElementById('team2-container').style.opacity = st.turn===2 ? '1' : '0.4';
   document.getElementById('team1-container').style.transform = st.turn===1 ? 'scale(1.02)' : 'scale(1)';
@@ -708,24 +710,24 @@ function posClass(pos){return pos.toLowerCase();}
 
 function spinWheel(){
   if(st.spinning)return;
-  if(st.isOnline && !isMyTurn()) return;
+  if(!isMyTurn()) return;
   const chosenClub = CLUBS[Math.floor(Math.random()*CLUBS.length)];
-  if(st.isOnline && st.conn) st.conn.send({ type: 'spin', clubName: chosenClub.name, era: chosenClub.era });
+  if(st.conn) st.conn.send({ type: 'spin', clubName: chosenClub.name, era: chosenClub.era });
   executeSpinAnimationSequence(chosenClub);
 }
 
 function respin(){
   const cur=st.turn===1?st.p1:st.p2;
   if(cur.respins<=0)return;
-  if(st.isOnline && !isMyTurn()) return;
+  if(!isMyTurn()) return;
   
   cur.respins--;
   document.getElementById('respin-btn').disabled=true;
   document.getElementById('squad-area').style.display='none';
-  if(st.isOnline && st.conn) st.conn.send({ type: 'respin_click' });
+  if(st.conn) st.conn.send({ type: 'respin_click' });
   
   const chosenClub = CLUBS[Math.floor(Math.random()*CLUBS.length)];
-  if(st.isOnline && st.conn) st.conn.send({ type: 'spin', clubName: chosenClub.name, era: chosenClub.era });
+  if(st.conn) st.conn.send({ type: 'spin', clubName: chosenClub.name, era: chosenClub.era });
   executeSpinAnimationSequence(chosenClub);
 }
 
@@ -800,7 +802,7 @@ function showSquad(club){
 }
 
 function selectPlayer(pObj,el){
-  if(st.isOnline && !isMyTurn()) return;
+  if(!isMyTurn()) return;
   const cur=st.turn===1?st.p1:st.p2;
   if(!cur.needed.includes(pObj.pos))return;
   st.selected=pObj;
@@ -812,8 +814,8 @@ function selectPlayer(pObj,el){
 
 function confirmPick(){
   if(!st.selected)return;
-  if(st.isOnline && !isMyTurn()) return;
-  if(st.isOnline && st.conn) st.conn.send({ type: 'confirm_pick', selected: st.selected });
+  if(!isMyTurn()) return;
+  if(st.conn) st.conn.send({ type: 'confirm_pick', selected: st.selected });
   executeDraftPickExtraction(st.selected);
 }
 
@@ -829,10 +831,8 @@ function executeDraftPickExtraction(playerObj) {
   renderDraft();
 }
 
-// ─── CHEMISTRY CALCULATION ─────────────────────────────────────────────────
 function applyChemistry(team) {
   team.picks.forEach(p => {
-    // Teammates that share the same club get matched
     const teammates = team.picks.filter(o => o !== p && o.clubName === p.clubName).length;
     p.chemLinks = teammates;
     if (teammates >= 2) p.boostedR = p.r + 4;       
@@ -841,7 +841,6 @@ function applyChemistry(team) {
   });
 }
 
-// ─── FORMATION VIEW ────────────────────────────────────────────────────────
 function goToFormation(){
   applyChemistry(st.p1);
   applyChemistry(st.p2);
@@ -855,7 +854,7 @@ function goToFormation(){
   const diff=r1-r2;
   document.getElementById('form-advantage').textContent=diff>0?st.p1.name+' rated '+diff+' pts higher':diff<0?st.p2.name+' rated '+Math.abs(diff)+' pts higher':'Teams are perfectly matched!';
   
-  if(st.isOnline && st.myRole === 'p2') {
+  if(st.myRole === 'p2') {
     document.getElementById('match-kickoff-btn').disabled = true;
     document.getElementById('match-kickoff-btn').textContent = "Waiting for Host...";
   }
@@ -881,7 +880,7 @@ function renderFormation(team){
   function rowHtml(players){
     return`<div class="pitch-row">${players.map(p=>{
       const pc=posClass(p.pos);
-      const r = p.boostedR || p.r; // Ratings always revealed at this stage!
+      const r = p.boostedR || p.r; 
       const chemCls = p.chemLinks > 0 ? ' chem-boost' : '';
       const chemHtml = p.chemLinks > 0 ? `<div class="chem-tag">🔗+${p.boostedR - p.r}</div>` : '';
       return`<div class="pitch-player"><div class="p-circle ${pc}${chemCls}">${r}</div>${chemHtml}<div class="p-name">${p.n.split(' ').pop()}</div></div>`;
@@ -892,13 +891,12 @@ function renderFormation(team){
 }
 
 function goToMatch(){
-  if(st.isOnline && st.myRole === 'p2') return;
+  if(st.myRole === 'p2') return;
   setupMatch();
   showScreen('match');
   simulateMatch();
 }
 
-// ─── MATCH ENGINE ─────────────────────────────────────────────────────────
 function teamRating(team){return Math.round(team.picks.reduce((s,p)=>s+(p.boostedR||p.r),0)/Math.max(1,team.picks.length));}
 function getUnit(team,pos){return team.picks.filter(p=>p.pos===pos);}
 
@@ -937,7 +935,7 @@ function simulateMatch(){
   const commentaries2=[`scores for ${st.p2.name}!`,'fires in the equaliser!','puts it away!','a brilliant finish!','converts the chance!'];
   let ht=false;
 
-  if(!st.isOnline || st.myRole === 'p1') {
+  if(st.myRole === 'p1') {
     for(let m=1;m<=90;m++){
       if(m===45&&!ht){ht=true;events.push({min:45,type:'info',text:'🕐 Half time'});}
       if(Math.random()<sc1p){
@@ -971,7 +969,7 @@ function simulateMatch(){
       if(m===90)events.push({min:90,type:'info',text:'⏱️ Full time!'});
     }
 
-    if(st.isOnline && st.conn) {
+    if(st.conn) {
       st.conn.send({ type: 'match_simulation', events: events, matchGoalScorers: st.matchGoalScorers, matchAssists: st.matchAssists });
     }
     playbackMatchEvents(events, r1, r2);
@@ -1058,13 +1056,12 @@ function showResult(s1,s2,r1,r2){
 
 function copyResult(){
   const score=document.getElementById('match-score').textContent;
-  const text=`⚽ Football Draft Battle\n${st.p1.name} ${score} ${st.p2.name}\nPlayed on Football Draft Battle v3.5`;
+  const text=`⚽ Football Draft Battle\n${st.p1.name} ${score} ${st.p2.name}\nMultiplayer Mode`;
   navigator.clipboard.writeText(text).then(()=>{
     const m=document.getElementById('copied-msg');m.classList.add('show');setTimeout(()=>m.classList.remove('show'),2000);
   }).catch(()=>{});
 }
 
-// ─── AUDIO ────────────────────────────────────────────────────────────────
 const bgMusic=new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3');
 bgMusic.loop=true;bgMusic.volume=0.25;
 let musicOn=false,musicMuted=false;
@@ -1079,7 +1076,6 @@ function playPick(){try{const a=new Audio('https://assets.mixkit.co/active_stora
 function playGoal(){try{const a=new Audio('https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3');a.volume=.6;a.play().catch(()=>{});}catch(e){}}
 document.addEventListener('click',e=>{startMusic();if(e.target.closest('.btn'))playClick();});
 
-// ─── PARTICLE BACKGROUND ────────────────────────────────────────────────────
 (function(){
   const canvas=document.getElementById('bg-canvas');
   if(!canvas)return;
